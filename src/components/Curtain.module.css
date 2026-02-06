@@ -1,0 +1,182 @@
+/* Контейнер для театрального занавеса */
+.curtainContainer {
+  position: relative;
+  width: 100%;
+  min-height: 400px;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+/* Основной занавес */
+.curtain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Левая часть занавеса */
+.curtainLeft {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, #8b0000 0%, #650000 50%, #4b0000 100%);
+  box-shadow: 
+    inset -20px 0 40px rgba(0, 0, 0, 0.5),
+    inset 20px 0 40px rgba(0, 0, 0, 0.3);
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: left center;
+}
+
+/* Правая часть занавеса */
+.curtainRight {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(270deg, #8b0000 0%, #650000 50%, #4b0000 100%);
+  box-shadow: 
+    inset 20px 0 40px rgba(0, 0, 0, 0.5),
+    inset -20px 0 40px rgba(0, 0, 0, 0.3);
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: right center;
+}
+
+/* Верхняя часть занавеса (драпировка) */
+.curtainTop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background: linear-gradient(180deg, #d4af37 0%, #8b0000 50%, #650000 100%);
+  box-shadow: 
+    0 5px 20px rgba(0, 0, 0, 0.7),
+    inset 0 -5px 10px rgba(0, 0, 0, 0.5);
+  z-index: 11;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+}
+
+/* Открытое состояние занавеса */
+.curtain.open .curtainLeft {
+  transform: translateX(-100%);
+}
+
+.curtain.open .curtainRight {
+  transform: translateX(100%);
+}
+
+.curtain.open .curtainTop {
+  transform: translateY(-100%);
+}
+
+/* Кнопка управления занавесом */
+.curtainButton {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+  color: #0a0a0a;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.curtainButton:hover {
+  transform: translateX(-50%) translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+  background: linear-gradient(135deg, #e6c147 0%, #d4af37 100%);
+}
+
+.curtainButton:active {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Содержимое сцены */
+.stageContent {
+  position: relative;
+  z-index: 5;
+  padding: 40px;
+  opacity: 0;
+  transition: opacity 0.8s ease 0.5s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.curtain.open ~ .stageContent {
+  opacity: 1;
+}
+
+/* Декоративные элементы - кисти на занавесе */
+.curtainLeft::before,
+.curtainRight::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 20px;
+  height: 60px;
+  background: linear-gradient(180deg, #d4af37 0%, #b8941f 100%);
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+}
+
+.curtainLeft::before {
+  right: 10px;
+}
+
+.curtainRight::before {
+  left: 10px;
+}
+
+/* Текстурный эффект на занавесе */
+.curtainLeft::after,
+.curtainRight::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 10px,
+      rgba(0, 0, 0, 0.1) 10px,
+      rgba(0, 0, 0, 0.1) 20px
+    );
+  pointer-events: none;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+  .curtainButton {
+    bottom: 10px;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+  
+  .stageContent {
+    padding: 20px;
+    min-height: 300px;
+  }
+  
+  .curtainTop {
+    height: 60px;
+  }
+}

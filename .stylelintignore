@@ -1,0 +1,5 @@
+# Игнорировать предупреждения для Tailwind CSS v4
+**/*.css
+**/*.scss
+**/*.module.css
+**/*.module.scss

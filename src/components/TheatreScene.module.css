@@ -1,0 +1,116 @@
+/* Основные стили театральной сцены в теме tragedy */
+.theatreScene {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a0505 50%, #0a0a0a 100%);
+  color: #d4af37; /* Золотой цвет для акцентов */
+  font-family: 'Georgia', serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Заголовок с драматическим эффектом */
+.header {
+  text-align: center;
+  padding: 2rem;
+  position: relative;
+  background: radial-gradient(ellipse at center, rgba(139, 0, 0, 0.3) 0%, transparent 70%);
+}
+
+.title {
+  font-size: 3.5rem;
+  font-weight: bold;
+  text-shadow: 
+    0 0 10px rgba(212, 175, 55, 0.5),
+    0 0 20px rgba(212, 175, 55, 0.3),
+    2px 2px 4px rgba(0, 0, 0, 0.8);
+  margin-bottom: 1rem;
+  letter-spacing: 0.1em;
+  animation: flicker 3s infinite alternate;
+}
+
+/* Сцена с эффектом глубины */
+.stage {
+  width: 80%;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    #8b0000 20%, 
+    #d4af37 50%, 
+    #8b0000 80%, 
+    transparent 100%);
+  margin: 0 auto;
+  box-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+}
+
+/* Основное содержимое */
+.mainContent {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Подвал с драматической ноткой */
+.footer {
+  text-align: center;
+  padding: 2rem;
+  margin-top: auto;
+  border-top: 1px solid rgba(139, 0, 0, 0.3);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.footerText {
+  font-style: italic;
+  color: #8b0000;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+}
+
+/* Анимация мерцания для заголовка */
+@keyframes flicker {
+  0%, 100% {
+    opacity: 1;
+    text-shadow: 
+      0 0 10px rgba(212, 175, 55, 0.5),
+      0 0 20px rgba(212, 175, 55, 0.3),
+      2px 2px 4px rgba(0, 0, 0, 0.8);
+  }
+  50% {
+    opacity: 0.85;
+    text-shadow: 
+      0 0 5px rgba(212, 175, 55, 0.3),
+      0 0 10px rgba(212, 175, 55, 0.2),
+      2px 2px 4px rgba(0, 0, 0, 0.8);
+  }
+}
+
+/* Эффект тумана на фоне */
+.theatreScene::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(139, 0, 0, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2.5rem;
+  }
+  
+  .header {
+    padding: 1rem;
+  }
+  
+  .mainContent {
+    padding: 1rem;
+  }
+}

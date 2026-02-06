@@ -1,0 +1,96 @@
+/* Галерея карточек с разными вариантами компоновки */
+.gallery {
+  display: flex;
+  gap: 24px;
+  padding: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+}
+
+/* Сеточная компоновка (по умолчанию) */
+.gallery.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Горизонтальная компоновка */
+.gallery.row {
+  flex-direction: row;
+  overflow-x: auto;
+  padding-bottom: 20px;
+  justify-content: flex-start;
+}
+
+.gallery.row::-webkit-scrollbar {
+  height: 8px;
+}
+
+.gallery.row::-webkit-scrollbar-track {
+  background: rgba(139, 92, 246, 0.1);
+  border-radius: 4px;
+}
+
+.gallery.row::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.3);
+  border-radius: 4px;
+}
+
+.gallery.row::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.5);
+}
+
+/* Вертикальная компоновка */
+.gallery.column {
+  flex-direction: column;
+  align-items: center;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .gallery {
+    padding: 16px;
+    gap: 16px;
+  }
+  
+  .gallery.grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .gallery.row {
+    padding: 16px;
+    gap: 16px;
+  }
+  
+  .gallery.column {
+    max-width: 100%;
+  }
+}
+
+/* Анимация появления карточек */
+.gallery > * {
+  animation: fadeInUp 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.gallery > *:nth-child(1) { animation-delay: 0.1s; }
+.gallery > *:nth-child(2) { animation-delay: 0.2s; }
+.gallery > *:nth-child(3) { animation-delay: 0.3s; }
+.gallery > *:nth-child(4) { animation-delay: 0.4s; }
+.gallery > *:nth-child(5) { animation-delay: 0.5s; }
+.gallery > *:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

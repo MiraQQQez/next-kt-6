@@ -13,6 +13,14 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  // Игнорировать правило @theme для Tailwind CSS v4
+  {
+    rules: {
+      "css/no-unknown-at-rules": ["error", {
+        ignoreAtRules: ["theme", "apply", "variants", "responsive", "screen"]
+      }]
+    }
+  }
 ]);
 
 export default eslintConfig;
